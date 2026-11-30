@@ -22,7 +22,7 @@ import play.api.Logging
 import play.api.i18n.I18nSupport
 import play.api.mvc.{Action, AnyContent, MessagesControllerComponents}
 import play.twirl.api.Html
-import uk.gov.hmrc.crypto.{AesCrypto, PlainText}
+import uk.gov.hmrc.crypto.{AesGCMCrypto, PlainText}
 import uk.gov.hmrc.play.bootstrap.frontend.controller.FrontendController
 
 import java.net.URLEncoder
@@ -37,12 +37,12 @@ class GenerateAgentTokenController @Inject() (mcc: MessagesControllerComponents,
 
     val encKey = applicationConfig.encryptionKey
 
-    val crypto = new AesCrypto {
+    val crypto = new AesGCMCrypto {
       override protected val encryptionKey: String = encKey
     }
 
     val token =
-      URLEncoder.encode(crypto.encrypt(PlainText(s"$agentId:$utr:" + (Instant.now.toEpochMilli))).value, "UTF-8")
+      URLEncoder.encode(crypto.encrypt(PlainText(s"$agentId:$utr:" + Instant.now.toEpochMilli)).value, "UTF-8")
 
     Ok(Html(token))
 
