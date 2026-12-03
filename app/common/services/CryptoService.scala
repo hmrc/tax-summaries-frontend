@@ -22,11 +22,12 @@ import common.models.AgentToken
 import play.utils.UriEncoding
 import uk.gov.hmrc.crypto.{Crypted, Decrypter, Encrypter, PlainText, SymmetricCryptoFactory}
 import common.utils.AgentTokenException
+import play.api.Logging
 
 import java.time.Instant
 import scala.util.matching.Regex
 
-class CryptoService @Inject() ()(implicit val appConfig: ApplicationConfig) {
+class CryptoService @Inject() ()(implicit val appConfig: ApplicationConfig) extends Logging {
 
   def key: String      = appConfig.encryptionKey
   def tokenMaxAge: Int = appConfig.encryptionTokenMaxAge
@@ -42,7 +43,11 @@ class CryptoService @Inject() ()(implicit val appConfig: ApplicationConfig) {
       decryptToken(UriEncoding.decodePath(token, "UTF-8")).value
     val agentToken     = parseToken(decryptedToken)
 
-    validateTimestamp(agentToken)
+    val validatedToken = validateTimestamp(agentToken)
+    logger.info(
+      s"Agent Token decrypted successfully: agentUar = ${agentToken.agentUar}, utr = ${agentToken.clientUtr}, timeStamp = ${agentToken.timestamp}"
+    )
+    validatedToken
   }
 
   protected def decryptToken(token: String): PlainText =
