@@ -38,7 +38,7 @@ class CryptoService @Inject() ()(implicit val appConfig: ApplicationConfig) exte
     SymmetricCryptoFactory.composeCrypto(currentCrypto = ecbCypher, previousDecrypters = List(gcmCypher))
   }
 
-  def cypherUsed(token: String): String =
+  private def cypherUsed(token: String): String =
     val gcmCypher = SymmetricCryptoFactory.aesGcmCrypto(key)
     try {
       gcmCypher.decrypt(Crypted(token))
