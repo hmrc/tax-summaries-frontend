@@ -38,6 +38,16 @@ class CryptoService @Inject() ()(implicit val appConfig: ApplicationConfig) exte
     SymmetricCryptoFactory.composeCrypto(currentCrypto = ecbCypher, previousDecrypters = List(gcmCypher))
   }
 
+  def cypherUsed(token: String): String =
+    val gcmCypher = SymmetricCryptoFactory.aesGcmCrypto(key)
+    try {
+      gcmCypher.decrypt(Crypted(token))
+      "GCM"
+    } catch {
+      case _: Exception =>
+        "ECB"
+    }
+
   def getAgentToken(token: String): AgentToken = {
     val decryptedToken =
       decryptToken(UriEncoding.decodePath(token, "UTF-8")).value
@@ -45,7 +55,7 @@ class CryptoService @Inject() ()(implicit val appConfig: ApplicationConfig) exte
 
     val validatedToken = validateTimestamp(agentToken)
     logger.info(
-      s"Agent Token decrypted successfully: agentUar = ${agentToken.agentUar}, utr = ${agentToken.clientUtr}, timeStamp = ${agentToken.timestamp}"
+      s"Agent Token decrypted successfully with ${cypherUsed(token)}: agentUar = ${agentToken.agentUar}, utr = ${agentToken.clientUtr}, timeStamp = ${agentToken.timestamp}"
     )
     validatedToken
   }
