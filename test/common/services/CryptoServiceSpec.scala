@@ -20,7 +20,7 @@ import common.models.AgentToken
 import common.utils.TestConstants.*
 import common.utils.{AgentTokenException, BaseSpec}
 import play.utils.UriEncoding
-import uk.gov.hmrc.crypto.{AesCrypto, AesGCMCrypto, Encrypter, PlainText}
+import uk.gov.hmrc.crypto.{AesGCMCrypto, Encrypter, PlainText}
 
 import java.util.Date
 
@@ -45,11 +45,7 @@ class CryptoServiceSpec extends BaseSpec {
     timestamp
   )
 
-  val crypto: AesCrypto = new AesCrypto {
-    override protected val encryptionKey: String = testKey
-  }
-
-  val gcmCrypto: AesGCMCrypto = new AesGCMCrypto {
+  val crypto: AesGCMCrypto = new AesGCMCrypto {
     override protected val encryptionKey: String = testKey
   }
 
@@ -115,12 +111,5 @@ class CryptoServiceSpec extends BaseSpec {
 
       exception.message must include("Cannot decrypt token")
     }
-
-    "return an AgentToken when the input is valid using gcmCrypto" in {
-
-      val result = sut.getAgentToken(encryptToken(timestamp = timestamp, gcmCrypto))
-      result mustBe agentToken
-    }
   }
-
 }
