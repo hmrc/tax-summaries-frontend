@@ -20,7 +20,7 @@ import com.google.inject.Inject
 import common.config.ApplicationConfig
 import common.models.AgentToken
 import play.utils.UriEncoding
-import uk.gov.hmrc.crypto.{Crypted, Decrypter, Encrypter, PlainText, SymmetricCryptoFactory}
+import uk.gov.hmrc.crypto.{AesGCMCrypto, Crypted, PlainText}
 import common.utils.AgentTokenException
 import play.api.Logging
 
@@ -32,32 +32,15 @@ class CryptoService @Inject() ()(implicit val appConfig: ApplicationConfig) exte
   def key: String      = appConfig.encryptionKey
   def tokenMaxAge: Int = appConfig.encryptionTokenMaxAge
 
-  private def aesCrypto: Encrypter & Decrypter = {
-    val gcmCypher = SymmetricCryptoFactory.aesGcmCrypto(key)
-    val ecbCypher = SymmetricCryptoFactory.aesCrypto(key)
-    SymmetricCryptoFactory.composeCrypto(currentCrypto = ecbCypher, previousDecrypters = List(gcmCypher))
+  private def aesCrypto: AesGCMCrypto = new AesGCMCrypto {
+    override protected val encryptionKey: String = key
   }
-
-  private def cypherUsed(token: String): String =
-    val gcmCypher = SymmetricCryptoFactory.aesGcmCrypto(key)
-    try {
-      gcmCypher.decrypt(Crypted(token))
-      "GCM"
-    } catch {
-      case _: Exception =>
-        "ECB"
-    }
 
   def getAgentToken(token: String): AgentToken = {
     val decryptedToken =
       decryptToken(UriEncoding.decodePath(token, "UTF-8")).value
     val agentToken     = parseToken(decryptedToken)
-
-    val validatedToken = validateTimestamp(agentToken)
-    logger.info(
-      s"Agent Token decrypted successfully with ${cypherUsed(token)}: agentUar = ${agentToken.agentUar}, utr = ${agentToken.clientUtr}, timeStamp = ${agentToken.timestamp}"
-    )
-    validatedToken
+    validateTimestamp(agentToken)
   }
 
   protected def decryptToken(token: String): PlainText =
