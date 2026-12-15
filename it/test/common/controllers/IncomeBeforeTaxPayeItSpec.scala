@@ -18,7 +18,7 @@ package common.controllers
 
 import com.github.tomakehurst.wiremock.client.WireMock
 import com.github.tomakehurst.wiremock.client.WireMock.{aResponse, ok, urlEqualTo, urlMatching}
-import common.models.admin.{PAYEServiceToggle, SelfAssessmentServiceToggle}
+import common.models.admin.FeatureFlagNameATS.{PAYEServiceToggle, SelfAssessmentServiceToggle}
 import org.mockito.ArgumentMatchers
 import org.mockito.Mockito.{reset, when}
 import play.api

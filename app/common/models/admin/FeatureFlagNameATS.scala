@@ -14,16 +14,11 @@
  * limitations under the License.
  */
 
-package common.config
+package common.models.admin
 
-import common.models.admin.{PAYEServiceToggle, SelfAssessmentServiceToggle}
-import uk.gov.hmrc.mongoFeatureToggles.model.FeatureFlagNamesLibrary
+import uk.gov.hmrc.mongoFeatureToggles.model.FeatureFlagName
 
-class ApplicationStartUp {
-  FeatureFlagNamesLibrary.addFlags(
-    List(
-      SelfAssessmentServiceToggle,
-      PAYEServiceToggle
-    )
-  )
+enum FeatureFlagNameATS(val name: String) extends FeatureFlagName {
+  case SelfAssessmentServiceToggle extends FeatureFlagNameATS("self-assessment-service-toggle")
+  case PAYEServiceToggle extends FeatureFlagNameATS("paye-service-toggle")
 }

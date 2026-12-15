@@ -18,7 +18,7 @@ package common.controllers
 
 import com.github.tomakehurst.wiremock.client.WireMock.{status as _, *}
 import common.models.AgentToken
-import common.models.admin.{PAYEServiceToggle, SelfAssessmentServiceToggle}
+import common.models.admin.FeatureFlagNameATS.{PAYEServiceToggle, SelfAssessmentServiceToggle}
 import org.mockito.ArgumentMatchers
 import org.mockito.ArgumentMatchers.any as mockAny
 import org.mockito.Mockito.{reset as mockReset, when}

@@ -18,7 +18,7 @@ package common.controllers.auth.actions
 
 import com.google.inject.Inject
 import common.controllers.routes
-import common.models.admin.PAYEServiceToggle
+import common.models.admin.FeatureFlagNameATS.PAYEServiceToggle
 import common.models.requests
 import common.models.requests.*
 import play.api.Logging

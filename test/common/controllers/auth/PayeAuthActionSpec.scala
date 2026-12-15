@@ -18,7 +18,7 @@ package common.controllers.auth
 
 import common.config.ApplicationConfig
 import common.controllers.auth.actions.PayeAuthActionImpl
-import common.models.admin.PAYEServiceToggle
+import common.models.admin.FeatureFlagNameATS.PAYEServiceToggle
 import common.services.PertaxAuthService
 import common.utils.RetrievalOps.*
 import common.utils.TestConstants.fakeCredentials
