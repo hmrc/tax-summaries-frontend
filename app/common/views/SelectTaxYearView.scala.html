@@ -89,6 +89,8 @@
             text = yearListViewModel.subtitleMsg
         )
 
+        @p(Text(messages("ats.uprating.delayed")), elmId = Some("unavailable-tax-year"), classes = Some("govuk-inset-text"))
+
         @inputRadios(
             form = atsYearForm,
             legend = yearListViewModel.subtitleMsg,
