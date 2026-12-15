@@ -4,7 +4,7 @@ import sbt.*
 object AppDependencies {
 
   private val playVersion          = "play-30"
-  private val scaWrapperVersion    = "6.6.0"
+  private val scaWrapperVersion    = "6.7.0"
   private val featureToggleVersion = "3.2.0"
   private val hmrcPlayVersion      = "13.19.0"
 
