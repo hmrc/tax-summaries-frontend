@@ -19,7 +19,7 @@ package common.controllers
 import common.config.ApplicationConfig
 import common.controllers.auth.FakeAuthJourney
 import common.forms.AtsYearChoiceFormProvider
-import common.models.admin.{PAYEServiceToggle, SelfAssessmentServiceToggle}
+import common.models.admin.FeatureFlagNameATS.{PAYEServiceToggle, SelfAssessmentServiceToggle}
 import common.models.requests.AuthenticatedRequest
 import common.models.{AtsErrorResponse, requests}
 import common.services.YearListViewModelService

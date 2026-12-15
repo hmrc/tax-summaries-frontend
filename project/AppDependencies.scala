@@ -5,8 +5,8 @@ object AppDependencies {
 
   private val playVersion          = "play-30"
   private val scaWrapperVersion    = "6.6.0"
-  private val featureToggleVersion = "2.5.0"
-  private val hmrcPlayVersion      = "13.18.0"
+  private val featureToggleVersion = "3.1.0"
+  private val hmrcPlayVersion      = "13.19.0"
 
   val compile: Seq[ModuleID] = Seq(
     filters,

@@ -12,8 +12,6 @@
 # Add all the application routes to the prod.routes file
 ->         /                          prod.Routes
 
-PUT         /annual-tax-summary/test-only/setDefaultFlags  testOnly.controllers.FeatureFlagsController.setDefaults()
-
 GET         /annual-tax-summary/test-only/enterSearch        testOnly.controllers.EnterSearchController.onPageLoad
 POST        /annual-tax-summary/test-only/enterSearch        testOnly.controllers.EnterSearchController.onSubmit
 

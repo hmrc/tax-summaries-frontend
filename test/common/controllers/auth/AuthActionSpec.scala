@@ -21,7 +21,7 @@ import cats.instances.future.*
 import common.config.ApplicationConfig
 import common.controllers.auth.actions.AuthAction
 import common.models.AgentToken
-import common.models.admin.SelfAssessmentServiceToggle
+import common.models.admin.FeatureFlagNameATS.SelfAssessmentServiceToggle
 import common.repository.TaxsAgentTokenSessionCacheRepository
 import common.services.{CitizenDetailsService, PertaxAuthService}
 import common.utils.BaseSpec

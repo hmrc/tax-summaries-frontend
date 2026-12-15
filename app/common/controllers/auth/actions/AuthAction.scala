@@ -19,7 +19,7 @@ package common.controllers.auth.actions
 import cats.implicits.*
 import com.google.inject.{ImplementedBy, Inject}
 import common.config.ApplicationConfig
-import common.models.admin.SelfAssessmentServiceToggle
+import common.models.admin.FeatureFlagNameATS.SelfAssessmentServiceToggle
 import common.models.{AgentToken, requests}
 import play.api.Logging
 import play.api.mvc.*
@@ -36,7 +36,7 @@ import uk.gov.hmrc.mongoFeatureToggles.services.FeatureFlagService
 import uk.gov.hmrc.play.bootstrap.auth.DefaultAuthConnector
 import uk.gov.hmrc.play.http.HeaderCarrierConverter
 import common.utils.Globals
-import common.models.requests._
+import common.models.requests.*
 
 import scala.concurrent.{ExecutionContext, Future}
 class AuthImpl(

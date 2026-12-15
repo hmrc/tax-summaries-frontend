@@ -20,7 +20,7 @@ import com.google.inject.Inject
 import common.config.ApplicationConfig
 import common.controllers.auth.AuthJourney
 import common.forms.AtsYearChoiceFormProvider
-import common.models.admin.{PAYEServiceToggle, SelfAssessmentServiceToggle}
+import common.models.admin.FeatureFlagNameATS.{PAYEServiceToggle, SelfAssessmentServiceToggle}
 import common.models.requests.AuthenticatedRequest
 import common.models.{ActingAsAttorneyFor, AtsYearChoice, PAYE, SA}
 import common.services.*

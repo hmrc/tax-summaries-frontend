@@ -19,17 +19,17 @@ package common.services
 import com.google.inject.Inject
 import common.config.ApplicationConfig
 import common.models.AtsResponse
-import common.models.admin.{PAYEServiceToggle, SelfAssessmentServiceToggle}
+import common.models.admin.FeatureFlagNameATS.{PAYEServiceToggle, SelfAssessmentServiceToggle}
 import common.models.requests.AuthenticatedRequest
-import play.api.Logging
 import common.repository.TaxsAgentTokenSessionCacheRepository
-import uk.gov.hmrc.http.HeaderCarrier
-import uk.gov.hmrc.mongo.cache.DataKey
-import uk.gov.hmrc.mongoFeatureToggles.services.FeatureFlagService
 import common.utils.*
 import common.view_models.{AtsList, YearListViewModel}
 import paye.services.PayeAtsService
+import play.api.Logging
 import sa.services.AtsListService
+import uk.gov.hmrc.http.HeaderCarrier
+import uk.gov.hmrc.mongo.cache.DataKey
+import uk.gov.hmrc.mongoFeatureToggles.services.FeatureFlagService
 
 import scala.concurrent.{ExecutionContext, Future}
 
